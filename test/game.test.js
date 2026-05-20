@@ -71,6 +71,24 @@ test("dealer draws to at least 17 and loses after busting", () => {
   assert.equal(state.bankroll, 510);
 });
 
+test("hit adds one card and keeps the player turn when the hand is safe", () => {
+  const game = riggedGame([
+    card("2"),
+    card("2", "hearts"),
+    card("10", "hearts"),
+    card("9", "clubs"),
+    card("5", "diamonds")
+  ]);
+
+  game.startRound(10);
+  const state = game.hit();
+
+  assert.equal(state.playerHand.length, 3);
+  assert.equal(state.playerValue, 9);
+  assert.equal(state.status, ROUND_STATUS.PLAYER_TURN);
+  assert.equal(state.bankroll, 490);
+});
+
 test("player bust immediately ends the round", () => {
   const game = riggedGame([
     card("10"),
