@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blackjack Simulator</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero" aria-labelledby="title">
+        <p class="eyebrow">Symulator kasynowy</p>
+        <h1 id="title">Blackjack</h1>
+        <p class="lead">
+          Dobierz karty, zatrzymaj się przed 21 i spróbuj pokonać krupiera.
+        </p>
+      </section>
+
+      <section class="table" aria-label="Stół blackjacka">
+        <div class="table__top">
+          <div>
+            <span class="label">Żetony</span>
+            <strong><span data-bankroll>500</span> PLN</strong>
+          </div>
+          <div>
+            <span class="label">Karty w talii</span>
+            <strong data-cards-remaining>52</strong>
+          </div>
+          <span class="result-badge" data-result-badge data-result="waiting">NOWE ROZDANIE</span>
+        </div>
+
+        <div class="hands">
+          <article class="hand">
+            <div class="hand__heading">
+              <h2>Krupier</h2>
+              <span>Wynik: <strong data-dealer-value>-</strong></span>
+            </div>
+            <ul class="cards" data-dealer-cards aria-label="Karty krupiera"></ul>
+          </article>
+
+          <article class="hand hand--player">
+            <div class="hand__heading">
+              <h2>Gracz</h2>
+              <span>Wynik: <strong data-player-value>-</strong></span>
+            </div>
+            <ul class="cards" data-player-cards aria-label="Karty gracza"></ul>
+          </article>
+        </div>
+
+        <p class="message" data-message>Ustaw stawkę i rozpocznij rozdanie.</p>
+
+        <div class="controls" aria-label="Sterowanie grą">
+          <label class="bet">
+            Stawka
+            <input data-bet-input type="number" min="10" step="10" value="10">
+          </label>
+          <button data-start type="button">Rozdaj</button>
+          <button data-hit type="button" disabled>Dobierz</button>
+          <button data-stand type="button" disabled>Pas</button>
+          <button data-reset type="button" hidden>Odnow bank</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
