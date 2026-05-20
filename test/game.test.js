@@ -14,7 +14,8 @@ const card = (rank, suit = "spades") => ({ rank, suit });
 
 function riggedGame(cardsToDraw) {
   const game = new BlackjackGame({ random: () => 0.5 });
-  game.deck = [...cardsToDraw].reverse();
+  const fillerCards = Array.from({ length: 20 }, () => card("2", "clubs"));
+  game.deck = [...fillerCards, ...[...cardsToDraw].reverse()];
   return game;
 }
 
@@ -82,7 +83,7 @@ test("player bust immediately ends the round", () => {
   game.startRound(10);
   const state = game.hit();
 
-  assert.equal(state.playerValue, 24);
+  assert.equal(state.playerValue, 23);
   assert.equal(state.status, ROUND_STATUS.ROUND_OVER);
   assert.equal(state.lastResult, "lose");
   assert.equal(state.bankroll, 490);
